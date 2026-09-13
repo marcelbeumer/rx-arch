@@ -71,11 +71,11 @@ while true; do
           "") exit 0 ;;
           "← Back") break ;;
           "Install")      rx-launch-floating-terminal rx-pkg-install & exit 0 ;;
-          "Install AUR")  rx-launch-floating-terminal rx-pkg-aur-install & exit 0 ;;
+          "Install AUR")  rx-launch-floating-terminal rx-pkg-install-aur & exit 0 ;;
           "Remove")       rx-launch-floating-terminal rx-pkg-remove & exit 0 ;;
           "Update")       rx-launch-floating-terminal rx-pkg-update & exit 0 ;;
-          "Update AUR")   rx-launch-floating-terminal rx-pkg-aur-update & exit 0 ;;
-          "Update All")   rx-launch-floating-terminal rx-pkg-all-update & exit 0 ;;
+          "Update AUR")   rx-launch-floating-terminal rx-pkg-update-aur & exit 0 ;;
+          "Update All")   rx-launch-floating-terminal rx-pkg-update-all & exit 0 ;;
         esac
       done
       ;;

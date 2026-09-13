@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 pacman=$(rx-pending-updates)
-aur=$(rx-pending-aur-updates)
+aur=$(rx-pending-updates-aur)
 total=$((pacman + aur))
 
 if [ "$total" -gt 0 ]; then
