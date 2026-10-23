@@ -5,3 +5,6 @@ config/niri/theme.kdl
 config/rofi/theme.rasi
 config/swayosd/theme.css
 config/waybar/theme.css
+
+# OpenCode service credential (auto-generated secret)
+agents/opencode/service.json

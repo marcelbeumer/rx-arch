@@ -36,6 +36,15 @@
       "skillFolderHash": "76a98a285cb0434f3d39e1a873823556330e398b",
       "installedAt": "2026-09-10T21:06:08.054Z",
       "updatedAt": "2026-09-10T21:06:08.054Z"
+    },
+    "herdr": {
+      "source": "herdrdev/herdr",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/herdrdev/herdr.git",
+      "skillPath": "skills/herdr/SKILL.md",
+      "skillFolderHash": "6985a5e8418d43171c45c2a9e04b02de7308e1d8",
+      "installedAt": "2026-09-25T21:13:56.961Z",
+      "updatedAt": "2026-09-25T21:13:56.961Z"
     }
   },
   "dismissed": {

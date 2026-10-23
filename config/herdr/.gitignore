@@ -3,4 +3,6 @@ herdr-client.log
 herdr-client.sock
 herdr-server.log
 herdr.sock
+herdr.sock.agent
 session.json
+session-snapshots/

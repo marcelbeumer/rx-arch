@@ -1,6 +1,6 @@
 # Global Instructions
 
-- Keep responses concise.
+- Keep responses terse: short, direct answers, bullets over prose, no preamble or filler. Expand only when asked.
 - You can make commit, but never push.
 - Commit Conventions
   - Use [Conventional Commits](https://www.conventionalcommits.org/) format: `type: summary`

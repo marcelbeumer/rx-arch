@@ -1,0 +1,27 @@
+terminal_passthrough = true
+github = false
+network = true
+
+ro_maps = [
+  "~/.local/share/nvim/mason",
+]
+
+# Global rw_maps for ease of use.
+# Could split up in [command.<command>] blocks if needed.
+rw_maps = [
+  "~/g/allow",
+  "~/g/ask",
+  "~/.config/mise",
+  "~/.local/share/mise",
+  "~/.local/state/opencode",
+  "~/.local/share/opencode",
+  "~/.local/share/rx/dotfiles/agents:~/.agents",
+  "~/.local/share/rx/agents/opencode:~/.config/opencode",
+  "~/.local/share/rx/agents/pi:~/.pi",
+  "~/.local/share/rx/agents/config/sandbox/AGENTS.md:~/.config/opencode/AGENTS.md",
+  "~/.local/share/rx/agents/config/sandbox/AGENTS.md:~/.pi/agent/AGENTS.md",
+  # # Dedicated herdr state dir, mounted as the jail's ~/.config/herdr so the
+  # # jailed server gets its own socket/session.json/logs (never the host's live
+  # # socket) and persists across jail sessions.
+  # "~/.local/state/rx/herdr:~/.config/herdr",
+]

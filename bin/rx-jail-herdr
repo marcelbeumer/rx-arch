@@ -1,3 +1,16 @@
 #!/usr/bin/env bash
 source "$(dirname "$(readlink -f "$0")")/rx-guard-agent-cwd"
-exec ai-jail herdr "$@"
+
+bin_dir="$(dirname "$(readlink -f "$0")")"
+state_root="${HOME}/.local/state/rx/herdr-envs"
+cwd="$(pwd -P)"
+postfix="${cwd#/}"                 # strip leading "/"
+if [[ -z "$postfix" || "$postfix" == "$cwd" ]]; then
+  echo "ERROR: cannot derive a herdr-envs path for cwd=$cwd" >&2
+  exit 1
+fi
+env_dir="${state_root}/${postfix}"
+mkdir -p "$env_dir"
+[[ -f "$env_dir/config.toml" ]] || cp "$bin_dir/../config/herdr/config.toml" "$env_dir/config.toml"
+
+exec ai-jail --rw-map "${env_dir}:${HOME}/.config/herdr" herdr "$@"
