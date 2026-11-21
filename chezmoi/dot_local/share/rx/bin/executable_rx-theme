@@ -3,7 +3,8 @@ state_dir="${HOME}/.local/state/rx"
 current="${state_dir}/theme"
 mkdir -p "$state_dir"
 script_path="$(readlink -f "$0")"
-themes_dir="$(cd "$(dirname "$script_path")/../themes" && pwd)"
+bin_dir="$(dirname "$script_path")"
+themes_dir="$(cd "$bin_dir/../themes" && pwd)"
 config_dir="$HOME/.config"
 
 case "${1:-}" in
@@ -45,15 +46,15 @@ if [ -d "$themes_dir/$theme/wallpapers" ]; then
     echo "$image" >> "${state_dir}/wallpaper-list"
   done
 
-  rx-wallpaper-next
+  "$bin_dir/rx-wallpaper-next"
 fi
 
 echo "$theme" > "$current"
 
 color_mode="$themes_dir/$theme/color-mode"
 if [ -f "$color_mode" ]; then
-  rx-color-mode "$(cat "$color_mode")"
+  "$bin_dir/rx-color-mode" "$(cat "$color_mode")"
 fi
 
 makoctl reload 2>/dev/null
-rx-restart-app swayosd-server 2>/dev/null
+"$bin_dir/rx-restart-app" swayosd-server 2>/dev/null
