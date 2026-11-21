@@ -23,6 +23,7 @@
 
 # Theme output files written by rx-theme (gitignored upstream too)
 .config/alacritty/theme.toml
+.config/kitty/theme.conf
 .config/mako/theme
 .config/niri/theme.kdl
 .config/rofi/theme.rasi

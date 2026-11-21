@@ -48,9 +48,14 @@ tracked_copy dotfiles/agents dot_local/share/rx/dotfiles/agents
 tracked_copy config/herdr   dot_local/share/rx/config/herdr
 
 # bin scripts are executable: chezmoi needs the executable_ attribute prefix.
+# Skip the symlink managers (rx-agents-link/-unlink/-status): chezmoi copies
+# agent config directly, so they're obsolete in the chezmoi world.
 mkdir -p "$DEST/dot_local/share/rx/bin"
 git ls-files -z -- bin | while IFS= read -r -d '' f; do
   rel="${f#bin/}"
+  case "$rel" in
+    rx-agents-link|rx-agents-unlink|rx-agents-status) continue ;;
+  esac
   mkdir -p "$DEST/dot_local/share/rx/bin/$(dirname "$rel")"
   cp -rL "$f" "$DEST/dot_local/share/rx/bin/executable_$rel"
 done
@@ -92,6 +97,7 @@ cat > "$DEST/.chezmoiignore" <<'EOF'
 
 # Theme output files written by rx-theme (gitignored upstream too)
 .config/alacritty/theme.toml
+.config/kitty/theme.conf
 .config/mako/theme
 .config/niri/theme.kdl
 .config/rofi/theme.rasi
