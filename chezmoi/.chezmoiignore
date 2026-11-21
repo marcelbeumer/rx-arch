@@ -1,0 +1,30 @@
+# Runtime state and secrets. Never managed by chezmoi.
+
+# OpenCode credential (auto-generated secret)
+.config/opencode/service.json
+
+# Pi agent runtime state
+.pi/agent/auth.json
+.pi/agent/models-store.json
+.pi/agent/sessions/
+.pi/agent/npm/
+.pi/agent/bin/
+
+# herdr runtime state (sockets, logs, session snapshots)
+.config/herdr/.plugins.lock
+.config/herdr/herdr.sock
+.config/herdr/herdr.sock.agent
+.config/herdr/herdr-server.sock
+.config/herdr/herdr-client.sock
+.config/herdr/herdr-server.log
+.config/herdr/herdr-client.log
+.config/herdr/session.json
+.config/herdr/session-snapshots/
+
+# Theme output files written by rx-theme (gitignored upstream too)
+.config/alacritty/theme.toml
+.config/mako/theme
+.config/niri/theme.kdl
+.config/rofi/theme.rasi
+.config/swayosd/theme.css
+.config/waybar/theme.css
