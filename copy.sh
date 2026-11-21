@@ -6,10 +6,10 @@ script_dir="$(dirname "$script_path")"
 cd "$script_dir"
 
 # Like install.sh, but copies files instead of symlinking so that tools that
-# don't handle symlinks (ai-jail, etc.) see real files.
+# don't handle symlinks (ai-jail, etc.) see real files. Replaces any existing
+# target (symlink or real file) so it can migrate a prior install.sh run.
 copy() {
-  [[ -L "$2" ]] && rm "$2"
-  [[ -e "$2" ]] && { echo "ERROR: $2 exists"; return 1; }
+  rm -rf "$2"
   cp -r "$1" "$2"
 }
 
@@ -42,7 +42,6 @@ copy "$script_dir/agents/chat/AGENTS.md" "$HOME/dev/chat/AGENTS.md"
 # scripts (rx/bin) and the agent config (rx/agents) resolve from one namespace.
 # State/auth/sessions live separately under ~/.local/state/rx.
 mkdir -p "$HOME/.local/share"
-[[ -L "$HOME/.local/share/rx" ]] && rm "$HOME/.local/share/rx"
 rm -rf "$HOME/.local/share/rx"
 mkdir -p "$HOME/.local/share/rx"
 cp -r "$script_dir"/. "$HOME/.local/share/rx/"
