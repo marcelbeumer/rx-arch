@@ -8,3 +8,6 @@ config/waybar/theme.css
 
 # OpenCode service credential (auto-generated secret)
 agents/opencode/service.json
+
+# ai-jail leftover marker
+.ai-jail
