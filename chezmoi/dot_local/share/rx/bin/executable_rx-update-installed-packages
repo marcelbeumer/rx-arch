@@ -1,7 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Regenerate the explicit-package manifest in $HOME. Sync back to the repo
-# with: chezmoi re-add ~/installed-packages.txt
+# Regenerate the explicit-package manifest in $HOME and sync it back into the
+# chezmoi source. Requires chezmoi's sourceDir to be configured, e.g.
+# `chezmoi init --source ~/g/allow/rx-arch/chezmoi`.
 pacman -Qeq > "$HOME/installed-packages.txt"
 echo "wrote $HOME/installed-packages.txt"
+
+chezmoi re-add "$HOME/installed-packages.txt"
+echo "synced to chezmoi source"
