@@ -30,6 +30,9 @@ for d in dotfiles/*; do
   fi
 done
 
+# Home manifest (non-hidden): repo-root installed-packages.txt -> ~/installed-packages.txt
+cp -rL installed-packages.txt "$DEST/installed-packages.txt"
+
 # Home config: config/X -> ~/.config/X  =>  dot_config/X
 tracked_copy config dot_config
 
