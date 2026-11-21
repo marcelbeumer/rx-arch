@@ -105,17 +105,21 @@ cat > "$DEST/.chezmoiignore" <<'EOF'
 .config/waybar/theme.css
 EOF
 
+# --- empty state dirs via .keep sentinels (chezmoi can't create empty dirs) --
+mkdir -p \
+  "$DEST/dot_local/state/rx" \
+  "$DEST/dot_local/state/opencode" \
+  "$DEST/dot_local/share/opencode" \
+  "$DEST/dev/chat-archive"
+: > "$DEST/dot_local/state/rx/.keep"
+: > "$DEST/dot_local/state/opencode/.keep"
+: > "$DEST/dot_local/share/opencode/.keep"
+: > "$DEST/dev/chat-archive/.keep"
+
 # --- run_once_setup-rx.sh ---------------------------------------------------
 cat > "$DEST/run_once_setup-rx.sh" <<'EOF'
 #!/usr/bin/env bash
 set -euo pipefail
-
-# Runtime state dirs (empty by design; not managed by chezmoi).
-mkdir -p \
-  "$HOME/.local/state/rx" \
-  "$HOME/.local/state/opencode" \
-  "$HOME/.local/share/opencode" \
-  "$HOME/dev/chat-archive"
 
 # Apply theme (uses persisted theme, or default on first install).
 theme=$(cat "$HOME/.local/state/rx/theme" 2>/dev/null || echo default)
