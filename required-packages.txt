@@ -1,0 +1,107 @@
+# rx-arch required packages — derived from dotfiles & rx scripts (not the full manifest)
+
+# base
+base-devel
+sudo
+
+# terminals
+alacritty
+kitty
+ghostty
+
+# editor
+neovim
+
+# git
+git
+git-delta
+
+# shell tools
+tmux
+fzf
+jq
+gum
+btop
+
+# package management
+pacman-contrib
+yay
+plocate
+
+# ai / dev tooling
+ai-jail-bin
+mise
+
+# containers / cloud
+docker
+podman
+nerdctl
+kubectl
+terraform
+restic
+aws-cli
+aws-vault
+aws-session-manager-plugin
+
+# networking
+networkmanager
+impala
+bluetui
+bluez
+bluez-utils
+
+# audio
+pipewire
+pipewire-pulse
+wireplumber
+playerctl
+wiremix
+
+# wm / compositor
+niri
+hyprland
+uwsm
+xwayland-satellite
+waybar
+rofi
+mako
+swayosd
+swayidle
+swaylock
+swaybg
+brightnessctl
+
+# screenshots / clipboard
+grim
+slurp
+wl-clipboard
+libnotify
+
+# color temperature
+sunsetr-bin
+
+# passwords
+pass
+pass-otp
+
+# media
+mpv
+streamlink
+spotify-player
+
+# fonts
+ttf-jetbrains-mono-nerd
+ttf-cascadia-code-nerd
+
+# desktop apps
+nautilus
+firefox
+
+# xdg / gnome integration
+gsettings-desktop-schemas
+xdg-user-dirs
+xdg-desktop-portal
+xdg-desktop-portal-gnome
+
+# btrfs snapshots (referenced by rx-sync-snapper-boot)
+snapper
