@@ -1,0 +1,192 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# rx-setup <topic> <install|diff|sync|packages>
+#
+# A topic is a directory in this repo that mirrors a target root (dotfiles/
+# mirrors $HOME). install copies repo -> target, sync copies target -> repo,
+# diff shows what install would change. Only files that exist in the repo are
+# ever touched. Files named x.tmpl are rendered and installed as x.
+
+repo=$(cd "$(dirname "$(readlink -f "$0")")" && pwd)
+
+die() {
+  echo "rx-setup: $*" >&2
+  exit 1
+}
+
+# ------------------------------------------------------------------- vars ---
+# Values for templates, kept outside the repo. A file named x.tmpl is installed
+# as x, with ${RX_...} placeholders replaced by these values.
+
+vars_file="$HOME/.config/rx-setup/vars.env"
+vars=(RX_FIRST_NAME RX_LAST_NAME RX_EMAIL)
+
+# Load the vars file and ask for any value it does not have yet.
+vars_load() {
+  local v value
+  if [ -f "$vars_file" ]; then
+    # shellcheck disable=SC1090
+    . "$vars_file"
+  fi
+  for v in "${vars[@]}"; do
+    if [ -z "${!v-}" ]; then
+      [ -t 0 ] || die "$v is not set in $vars_file"
+      read -r -p "$v: " value
+      mkdir -p "$(dirname "$vars_file")"
+      printf '%s=%q\n' "$v" "$value" >>"$vars_file"
+      chmod 600 "$vars_file"
+      printf -v "$v" '%s' "$value"
+    fi
+    export "${v?}"
+  done
+}
+
+# ---------------------------------------------------------------- generic ---
+
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+
+# List all files in a tree, relative to its root.
+tree_files() {
+  (cd "$1" && find . -type f | sed 's|^\./||' | sort)
+}
+
+# Print the path of a file holding the content to install for src/f: the file
+# itself, or its rendering if it is a template.
+tree_content() {
+  local src=$1 f=$2 out
+  case "$f" in
+    *.tmpl)
+      out="$tmp/$f"
+      mkdir -p "$(dirname "$out")"
+      envsubst "$(printf '${%s} ' "${vars[@]}")" <"$src/$f" >"$out"
+      if grep -n '\${RX_[A-Za-z0-9_]*}' "$out" >&2; then
+        die "unknown variable in $f"
+      fi
+      chmod --reference="$src/$f" "$out"
+      echo "$out"
+      ;;
+    *)
+      echo "$src/$f"
+      ;;
+  esac
+}
+
+# Copy every file in src to the same path under dst.
+tree_install() {
+  local src=$1 dst=$2 f content
+  # Render everything first, so a broken template stops before any copy.
+  while IFS= read -r f; do
+    content=$(tree_content "$src" "$f")
+  done < <(tree_files "$src")
+  while IFS= read -r f; do
+    echo "$f"
+    content=$(tree_content "$src" "$f")
+    mkdir -p "$(dirname "$dst/$f")"
+    cp --preserve=mode "$content" "$dst/${f%.tmpl}"
+  done < <(tree_files "$src")
+}
+
+# Show, for every file in src, how the copy under dst differs from it.
+tree_diff() {
+  local src=$1 dst=$2 f content clean=1
+  while IFS= read -r f; do
+    content=$(tree_content "$src" "$f")
+    if [ ! -e "$dst/${f%.tmpl}" ]; then
+      echo "missing: $f"
+      clean=0
+    elif ! cmp -s "$dst/${f%.tmpl}" "$content"; then
+      echo "changed: $f"
+      diff -u --color=auto --label "installed/${f%.tmpl}" --label "repo/$f" \
+        "$dst/${f%.tmpl}" "$content" || true
+      clean=0
+    fi
+  done < <(tree_files "$src")
+  [ "$clean" = 0 ] || echo "no diff"
+}
+
+# Copy every file in src that also exists under dst back from dst. Templates
+# cannot be copied back, so those are only reported.
+tree_sync() {
+  local src=$1 dst=$2 f content
+  while IFS= read -r f; do
+    content=$(tree_content "$src" "$f")
+    if [ -e "$dst/${f%.tmpl}" ] && ! cmp -s "$dst/${f%.tmpl}" "$content"; then
+      case "$f" in
+        *.tmpl)
+          echo "skipped (template): $f"
+          ;;
+        *)
+          echo "$f"
+          cp --preserve=mode "$dst/$f" "$src/$f"
+          ;;
+      esac
+    fi
+  done < <(tree_files "$src")
+}
+
+# ----------------------------------------------------------------- topics ---
+# Per topic: <topic>_target (required), and optionally <topic>_packages and
+# <topic>_post_install.
+
+dotfiles_target() {
+  echo "$HOME"
+}
+
+# Packages the dotfiles and rx-* scripts need. Not a full system manifest.
+dotfiles_packages=(
+  git-delta mise restic
+)
+
+dotfiles_post_install() {
+  # Permissions that git cannot track (the +x bit is tracked, so only things
+  # like 600/700 need to go here).
+  # chmod 700 "$HOME/.config/example"
+
+  # Keep the power button from powering off while the Umbriel session runs.
+  systemctl --user daemon-reload
+  systemctl --user enable --now power-key-menu.service
+}
+
+# ------------------------------------------------------------------- main ---
+
+usage() {
+  echo "usage: rx-setup <topic> <install|diff|sync|packages>" >&2
+  exit 1
+}
+
+[ $# -eq 2 ] || usage
+topic=$1
+cmd=$2
+
+[ -d "$repo/$topic" ] || die "no such topic: $topic"
+declare -F "${topic}_target" >/dev/null || die "topic '$topic' is not set up yet"
+
+src="$repo/$topic"
+dst=$("${topic}_target")
+
+case "$cmd" in
+  install)
+    vars_load
+    tree_install "$src" "$dst"
+    if declare -F "${topic}_post_install" >/dev/null; then
+      "${topic}_post_install"
+    fi
+    ;;
+  diff)
+    vars_load
+    tree_diff "$src" "$dst"
+    ;;
+  sync)
+    vars_load
+    tree_sync "$src" "$dst"
+    ;;
+  packages)
+    declare -n pkgs="${topic}_packages"
+    [ -z "${pkgs[*]-}" ] || sudo pacman -S --needed "${pkgs[@]}"
+    ;;
+  *)
+    usage
+    ;;
+esac

@@ -1,0 +1,11 @@
+[Unit]
+Description=Power button opens the session menu
+PartOf=umbriel-session.target
+After=umbriel-session.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/systemd-inhibit --what=handle-power-key --who=umbriel --why="Power button opens the session menu" --mode=block sleep infinity
+
+[Install]
+WantedBy=umbriel-session.target
