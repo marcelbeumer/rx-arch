@@ -1,7 +1,8 @@
 # rx-arch
 
-Parts of my Arch/CachyOS setup. Not a full system manifest: a new install is
-done by hand, this repo holds the pieces worth keeping.
+Parts of my Arch/CachyOS setup, with chezmoi-inspired tooling. Not a full
+system manifest: a new install is done by hand, this repo holds the pieces
+worth keeping.
 
 ## Layout
 
