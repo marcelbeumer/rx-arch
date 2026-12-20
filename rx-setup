@@ -3,7 +3,7 @@ set -euo pipefail
 
 # rx-setup <topic> <install|diff|sync|packages>
 #
-# A topic is a directory in this repo that mirrors a target root (dotfiles/
+# A topic is a directory in this repo that mirrors a target root (user/
 # mirrors $HOME). install copies repo -> target, sync copies target -> repo,
 # diff shows what install would change. Only files that exist in the repo are
 # ever touched. Files named x.tmpl are rendered and installed as x.
@@ -130,16 +130,16 @@ tree_sync() {
 # Per topic: <topic>_target (required), and optionally <topic>_packages and
 # <topic>_post_install.
 
-dotfiles_target() {
+user_target() {
   echo "$HOME"
 }
 
-# Packages the dotfiles and rx-* scripts need. Not a full system manifest.
-dotfiles_packages=(
+# Packages the user files and rx-* scripts need. Not a full system manifest.
+user_packages=(
   git-delta mise restic
 )
 
-dotfiles_post_install() {
+user_post_install() {
   # Permissions that git cannot track (the +x bit is tracked, so only things
   # like 600/700 need to go here).
   # chmod 700 "$HOME/.config/example"
@@ -184,7 +184,7 @@ case "$cmd" in
     ;;
   packages)
     declare -n pkgs="${topic}_packages"
-    [ -z "${pkgs[*]-}" ] || sudo pacman -S --needed "${pkgs[@]}"
+    [ -z "${pkgs[*]-}" ] || echo "sudo pacman -S --needed ${pkgs[*]}"
     ;;
   *)
     usage
