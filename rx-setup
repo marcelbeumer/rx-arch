@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# rx-setup <topic> <install|diff|sync|packages>
+# rx-setup <topic> <command>
 #
-# A topic is a directory in this repo that mirrors a target root (user/
-# mirrors $HOME). install copies repo -> target, sync copies target -> repo,
-# diff shows what install would change. Only files that exist in the repo are
-# ever touched. Files named x.tmpl are rendered and installed as x.
+# A topic is a directory in this repo (user/, ...). Each topic defines its own
+# commands; there is no shared set. The helpers below (tree_install, tree_diff,
+# tree_sync) are building blocks a topic can use. Files named x.tmpl are
+# rendered and installed as x.
 
 repo=$(cd "$(dirname "$(readlink -f "$0")")" && pwd)
 
@@ -127,17 +127,50 @@ tree_sync() {
 }
 
 # ----------------------------------------------------------------- topics ---
-# Per topic: <topic>_target (required), and optionally <topic>_packages and
-# <topic>_post_install.
-
-user_target() {
-  echo "$HOME"
-}
+# To add a topic: write <topic>_usage and <topic>_main below, then add it to
+# `usage` and to the case in the main section.
 
 # Packages the user files and rx-* scripts need. Not a full system manifest.
 user_packages=(
   git-delta mise restic
 )
+
+# user: files that live under $HOME.
+user_usage() {
+  cat >&2 <<EOF
+rx-setup user <command>
+  install   copy the files to \$HOME, then run post-install
+  diff      show what install would change
+  sync      copy changed files from \$HOME back to the repo
+  packages  print the pacman command for the packages the files need
+EOF
+}
+
+user_main() {
+  local cmd=${1-}
+  case "$cmd" in
+    install)
+      vars_load
+      tree_install "$repo/user" "$HOME"
+      user_post_install
+      ;;
+    diff)
+      vars_load
+      tree_diff "$repo/user" "$HOME"
+      ;;
+    sync)
+      vars_load
+      tree_sync "$repo/user" "$HOME"
+      ;;
+    packages)
+      echo "sudo pacman -S --needed ${user_packages[*]}"
+      ;;
+    *)
+      user_usage
+      exit 1
+      ;;
+  esac
+}
 
 user_post_install() {
   # Permissions that git cannot track (the +x bit is tracked, so only things
@@ -165,41 +198,19 @@ user_post_install() {
 # ------------------------------------------------------------------- main ---
 
 usage() {
-  echo "usage: rx-setup <topic> <install|diff|sync|packages>" >&2
-  exit 1
+  echo "usage: rx-setup <topic> <command>" >&2
+  echo >&2
+  echo "topics:" >&2
+  user_usage
+  exit "${1:-1}"
 }
 
-[ $# -eq 2 ] || usage
+[ $# -ge 1 ] || usage
 topic=$1
-cmd=$2
+shift
 
-[ -d "$repo/$topic" ] || die "no such topic: $topic"
-declare -F "${topic}_target" >/dev/null || die "topic '$topic' is not set up yet"
-
-src="$repo/$topic"
-dst=$("${topic}_target")
-
-case "$cmd" in
-  install)
-    vars_load
-    tree_install "$src" "$dst"
-    if declare -F "${topic}_post_install" >/dev/null; then
-      "${topic}_post_install"
-    fi
-    ;;
-  diff)
-    vars_load
-    tree_diff "$src" "$dst"
-    ;;
-  sync)
-    vars_load
-    tree_sync "$src" "$dst"
-    ;;
-  packages)
-    declare -n pkgs="${topic}_packages"
-    [ -z "${pkgs[*]-}" ] || echo "sudo pacman -S --needed ${pkgs[*]}"
-    ;;
-  *)
-    usage
-    ;;
+case "$topic" in
+  -h | --help | help) usage 0 ;;
+  user) user_main "$@" ;;
+  *) die "no such topic: $topic" ;;
 esac

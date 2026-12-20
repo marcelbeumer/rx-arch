@@ -6,18 +6,19 @@ worth keeping.
 
 ## Layout
 
-- `user/` mirrors `$HOME`, with plain file names (`user/.bashrc` is
-  `~/.bashrc`). `user/.local/share/rx/bin/` holds the `rx-*` scripts.
+- `user/` is my user-level setup: dotfiles, the `rx-*` scripts in
+  `user/.local/share/rx/bin/`, and the packages they need.
 - `agents/` and `system/` are empty for now.
-- `rx-setup` copies files between a topic directory and its target.
+- `rx-setup` runs a command (install, diff, sync, packages) for one of these
+  topic directories.
 
 ## Usage
 
 ```sh
 ./rx-setup user packages   # print the pacman command for the packages the user files need
 ./rx-setup user diff       # show what install would change
-./rx-setup user install    # copy repo -> $HOME, then run post-install
-./rx-setup user sync       # copy changed files from $HOME back to the repo
+./rx-setup user install    # install the user files, then run post-install
+./rx-setup user sync       # bring changed user files back into the repo
 ```
 
 Only files that exist in the repo are touched. To start tracking a new file,
