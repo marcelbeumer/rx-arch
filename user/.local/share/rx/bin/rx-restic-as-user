@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Manual wrapper for rx-restic — loads /etc/rx-backup.env and runs as root.
-# All arguments are forwarded to restic via rx-restic.
+# Run restic as root against the configured repo, with settings from
+# ~/.config/rx-backup/vars.env. All arguments are forwarded to restic.
+# Root reuses your ssh agent, so run this from a session that has one.
 #
 # Usage: rx-restic-as-user <restic-args>...
 #   e.g. rx-restic-as-user snapshots
@@ -9,7 +10,13 @@
 
 set -euo pipefail
 
-script_path="$(readlink -f "$0")"
-script_dir="$(dirname "$script_path")"
+script_dir="$(dirname "$(readlink -f "$0")")"
+env_file="$HOME/.config/rx-backup/vars.env"
 
-sudo bash -c "set -a; source /etc/rx-backup.env; set +a; exec '${script_dir}/rx-restic' \"\$@\"" -- "$@"
+set -a
+source "$env_file"
+set +a
+
+exec sudo \
+  --preserve-env=SSH_AUTH_SOCK,RESTIC_REPO,RESTIC_PASSWORD \
+  "$script_dir/rx-restic" "$@"

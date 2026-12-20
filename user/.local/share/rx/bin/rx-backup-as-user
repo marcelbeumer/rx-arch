@@ -1,12 +1,20 @@
 #!/usr/bin/env bash
-# Manual wrapper for rx-backup — loads /etc/rx-backup.env and runs as root.
-# See rx-backup for configuration and systemd setup.
+# Run rx-backup as root, with settings from ~/.config/rx-backup/vars.env.
+# Root reuses your ssh agent, so run this from a session that has one.
 #
 # Usage: rx-backup-as-user
 
 set -euo pipefail
 
-script_path="$(readlink -f "$0")"
-script_dir="$(dirname "$script_path")"
+script_dir="$(dirname "$(readlink -f "$0")")"
+env_file="$HOME/.config/rx-backup/vars.env"
 
-sudo bash -c "set -a; source /etc/rx-backup.env; set +a; exec '${script_dir}/rx-backup'"
+# Source as the user: the file lives in the user's home, and sudo would
+# otherwise resolve ~ to root's.
+set -a
+source "$env_file"
+set +a
+
+exec sudo \
+  --preserve-env=SSH_AUTH_SOCK,RESTIC_REPO,BACKUP_USER,BACKUP_USER_EXCLUDE_FILE,RESTIC_PASSWORD \
+  "$script_dir/rx-backup"

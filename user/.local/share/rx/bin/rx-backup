@@ -2,59 +2,27 @@
 #
 # rx-backup — restic backup for home and /etc
 #
-# CONFIGURATION
-#   Required environment variables:
-#     RESTIC_REPO          restic repository URL (e.g. sftp:user@host:/path/to/repo)
-#     BACKUP_USER          local user whose home directory is backed up
+# Run it with rx-backup-as-user, which loads the settings below from
+# ~/.config/rx-backup/vars.env and runs this script as root:
 #
-#   Optional environment variables:
-#     BACKUP_USER_EXCLUDE_FILE  path to a file with additional exclude paths, one per line
-#                               lines starting with # and blank lines are ignored
-#                               can live anywhere, e.g. /home/user/.config/rx-backup-excludes
+#   RESTIC_REPO=sftp:user@host:/path/to/repo
+#   BACKUP_USER=alice
+#   BACKUP_USER_EXCLUDE_FILE=/home/alice/.config/rx-backup/excludes   # optional
 #
-# MANUAL RUN
-#   Use rx-backup-as-user to run a backup manually.
-#   Use rx-restic-as-user to run arbitrary restic commands against the configured repo.
-#     e.g. rx-restic-as-user snapshots
-#          rx-restic-as-user key passwd
+#   RESTIC_REPO         restic repository URL
+#   BACKUP_USER         local user whose home directory is backed up
+#   BACKUP_USER_EXCLUDE_FILE
+#                       file with additional exclude paths, one per line;
+#                       lines starting with # and blank lines are ignored
 #
-# SYSTEMD SETUP (system unit — runs as root)
+# For other restic commands against the same repo use rx-restic-as-user.
+#   e.g. rx-restic-as-user snapshots
 #
-#   1. Create an environment file (chmod 600 so only root can read it):
-#        cat > /etc/rx-backup.env <<EOF
-#        RESTIC_REPO=sftp:user@host:/storage/repo
-#        BACKUP_USER=alice
-#        EOF
-#        chmod 600 /etc/rx-backup.env
-#
-#   2. Create /etc/systemd/system/rx-backup.service:
-#        [Unit]
-#        Description=restic backup (home + etc)
-#        After=network-online.target
-#        Wants=network-online.target
-#
-#        [Service]
-#        Type=oneshot
-#        EnvironmentFile=/etc/rx-backup.env
-#        ExecStart=/usr/local/bin/rx-backup
-#
-#   3. Create /etc/systemd/system/rx-backup.timer:
-#        [Unit]
-#        Description=run rx-backup daily
-#
-#        [Timer]
-#        OnCalendar=daily
-#        Persistent=true
-#
-#        [Install]
-#        WantedBy=timers.target
-#
-#   4. Enable and start:
-#        systemctl daemon-reload
-#        systemctl enable --now rx-backup.timer
+# For sftp repos, root needs the host key of the server in /root/.ssh/known_hosts
+# (run `sudo ssh user@host` once to accept it).
 
 if [ "$EUID" -ne 0 ]; then
-  echo "Please run as root: sudo $0"
+  echo "Please run via rx-backup-as-user"
   exit 1
 fi
 
@@ -68,9 +36,6 @@ if [[ -z "${RESTIC_PASSWORD:-}" ]]; then
   echo
   export RESTIC_PASSWORD
 fi
-
-# restic -r "$repo" forget --keep-last 1
-# exit 0
 
 exclude_args=()
 if [[ -n "${BACKUP_USER_EXCLUDE_FILE:-}" ]]; then
