@@ -147,6 +147,19 @@ user_post_install() {
   # Keep the power button from powering off while the Umbriel session runs.
   systemctl --user daemon-reload
   systemctl --user enable --now power-key-menu.service
+
+  # One ssh-agent per login, socket-activated at $XDG_RUNTIME_DIR/ssh-agent.socket.
+  # SSH_AUTH_SOCK comes from ~/.config/environment.d/ssh-agent.conf.
+  systemctl --user enable --now ssh-agent.socket
+
+  # ~/.ssh/config holds per-host settings, so it is not tracked. Only make sure
+  # keys get added to the agent on first use; leave an existing setting alone.
+  mkdir -p "$HOME/.ssh"
+  chmod 700 "$HOME/.ssh"
+  if ! grep -qiE '^[[:space:]]*AddKeysToAgent[[:space:]]' "$HOME/.ssh/config" 2>/dev/null; then
+    printf '\nHost *\n    AddKeysToAgent yes\n' >>"$HOME/.ssh/config"
+  fi
+  chmod 600 "$HOME/.ssh/config"
 }
 
 # ------------------------------------------------------------------- main ---

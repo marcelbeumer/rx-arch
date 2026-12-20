@@ -19,6 +19,10 @@ export PATH="$HOME/.local/share/rx/bin:$PATH"
 # append
 export PATH=$PATH:/usr/local/go/bin
 
+# Same socket as environment.d/ssh-agent.conf, for shells that did not get it
+# from the systemd user manager (e.g. a compositor started from a TTY).
+export SSH_AUTH_SOCK="${SSH_AUTH_SOCK:-$XDG_RUNTIME_DIR/ssh-agent.socket}"
+
 if command -v mise &> /dev/null; then
   eval "$(mise activate bash)"
 fi
