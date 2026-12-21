@@ -1,0 +1,9 @@
+id         = "rx/fan"
+name       = "Fan RPM"
+version    = "1.0.0"
+plugin_api = 3
+author     = "rx"
+
+[[widget]]
+id    = "fan"
+entry = "widget.luau"

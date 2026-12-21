@@ -3,6 +3,20 @@ config_version = 20
 [bar.default]
 capsule = true
 capsule_opacity = 0.4499999899417162
+end = [
+    "media",
+    "tray",
+    "notifications",
+    "clipboard",
+    "network",
+    "bluetooth",
+    "volume",
+    "brightness",
+    "fan",
+    "battery",
+    "control-center",
+    "session"
+]
 start = [ "launcher", "wallpaper", "screenshot", "workspaces" ]
 
 [desktop_widgets]
@@ -124,11 +138,20 @@ directory = "/home/robotx/Pictures/Wallpapers"
     [wallpaper.monitors.eDP-1]
     path = "/home/robotx/Pictures/Wallpapers/1339629.png"
 
+[widget.bluetooth]
+enabled = false
+
+[widget.fan]
+type = "rx/fan:fan"
+
 [widget.media]
 hide_when_no_media = true
 
 [widget.network]
 show_label = false
+
+[widget.volume]
+enabled = false
 
 [widget.workspaces]
 active_pill_size = 1.0

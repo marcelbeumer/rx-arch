@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Print the fan RPM of the first hwmon with a fan, preferring cros_ec.
+# hwmon indexes change between boots, so look the device up by name.
+for name in cros_ec ""; do
+  for h in /sys/class/hwmon/hwmon*; do
+    [[ -z $name || $(<"$h/name") == "$name" ]] || continue
+    [[ -r $h/fan1_input ]] || continue
+    echo "$(<"$h/fan1_input") RPM"
+    exit 0
+  done
+done
+echo "n/a"

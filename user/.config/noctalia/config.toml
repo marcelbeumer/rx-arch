@@ -1,2 +1,5 @@
 [shell]
 polkit_agent = true
+
+[plugins]
+enabled = [ "rx/fan" ]
