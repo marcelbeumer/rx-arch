@@ -7,13 +7,13 @@
 #
 #   RESTIC_REPO=sftp:user@host:/path/to/repo
 #   BACKUP_USER=alice
-#   BACKUP_USER_EXCLUDE_FILE=/home/alice/.config/rx-backup/excludes   # optional
 #
 #   RESTIC_REPO         restic repository URL
 #   BACKUP_USER         local user whose home directory is backed up
-#   BACKUP_USER_EXCLUDE_FILE
-#                       file with additional exclude paths, one per line;
-#                       lines starting with # and blank lines are ignored
+#
+# Additional exclude paths go in ~/.config/rx-backup/excludes of BACKUP_USER, one
+# per line; lines starting with # and blank lines are ignored. The file is
+# optional.
 #
 # For other restic commands against the same repo use rx-restic-as-user.
 #   e.g. rx-restic-as-user snapshots
@@ -37,23 +37,33 @@ if [[ -z "${RESTIC_PASSWORD:-}" ]]; then
   export RESTIC_PASSWORD
 fi
 
-exclude_args=()
-if [[ -n "${BACKUP_USER_EXCLUDE_FILE:-}" ]]; then
-  mapfile -t _excludes < "$BACKUP_USER_EXCLUDE_FILE"
+exclude_file="/home/$backup_user/.config/rx-backup/excludes"
+
+excludes=(
+  "/home/$backup_user/.cache"
+  "/home/$backup_user/.local/share/Trash"
+)
+if [[ -e "$exclude_file" ]]; then
+  mapfile -t _excludes < "$exclude_file"
   for _exc in "${_excludes[@]}"; do
     [[ "$_exc" =~ ^# ]] && continue
     [[ -z "$_exc" ]] && continue
-    exclude_args+=(--exclude "$_exc")
+    excludes+=("$_exc")
   done
 fi
+
+echo "Excludes for /home/$backup_user:"
+exclude_args=()
+for _exc in "${excludes[@]}"; do
+  echo "  $_exc"
+  exclude_args+=(--exclude "$_exc")
+done
 
 pacman -Qqe > /home/$backup_user/pkglist.txt
 
 restic -r "$repo" backup \
   /home/$backup_user \
-  --exclude /home/$backup_user/.cache \
-  --exclude /home/$backup_user/.local/share/Trash \
-  ${exclude_args[@]+"${exclude_args[@]}"} \
+  "${exclude_args[@]}" \
   --compression auto
 
 restic -r "$repo" backup \

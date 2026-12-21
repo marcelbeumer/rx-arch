@@ -16,5 +16,5 @@ source "$env_file"
 set +a
 
 exec sudo \
-  --preserve-env=SSH_AUTH_SOCK,RESTIC_REPO,BACKUP_USER,BACKUP_USER_EXCLUDE_FILE,RESTIC_PASSWORD \
+  --preserve-env=SSH_AUTH_SOCK,RESTIC_REPO,BACKUP_USER,RESTIC_PASSWORD \
   "$script_dir/rx-backup"
