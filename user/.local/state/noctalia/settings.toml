@@ -118,7 +118,7 @@ source = "wallpaper"
 wallpaper_scheme = "m3-tonal-spot"
 
     [theme.templates]
-    builtin_ids = [ "alacritty", "btop", "ghostty", "kitty", "luciole", "umbriel" ]
+    builtin_ids = [ "alacritty", "btop", "gtk3", "gtk4", "ghostty", "kcolorscheme", "kitty", "luciole", "qt", "umbriel" ]
 
 [wallpaper]
 directory = "/home/robotx/Pictures/Wallpapers"

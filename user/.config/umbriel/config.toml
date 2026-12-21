@@ -63,6 +63,16 @@ autostart = ["noctalia"]
 # disable_dynamic_confirmation = true
 
 # ==============================================================================
+# Environment
+# Applies after an Umbriel restart; relaunch long-running apps too.
+# https://docs.noctalia.dev/umbriel/configuration/#environment
+
+[environment]
+# Qt apps read the dark/light preference from the desktop portal, the same
+# one Noctalia sets for GTK apps.
+QT_QPA_PLATFORMTHEME = "xdgdesktopportal"
+
+# ==============================================================================
 # Outputs
 # Outputs are machine-specific. Run `umbriel outputs` to find names and modes.
 # https://docs.noctalia.dev/umbriel/outputs/
