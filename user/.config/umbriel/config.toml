@@ -254,10 +254,18 @@ natural_scroll = true
 "Mod+Return" = { action = "spawn alacritty", repeat = false }
 "Mod+B" = "spawn firefox"
 "Mod+E" = "spawn luciole"
-"Mod" = "spawn noctalia msg panel-toggle launcher"
 "Mod+Q" = { action = "window-close", repeat = false }
 "Mod+Escape" = "session-quit"
 "Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
+
+"Mod+Space" = "spawn noctalia msg panel-toggle launcher"
+"Mod+S" = "spawn noctalia msg panel-toggle control-center"
+"Mod+Alt+Comma" = "spawn noctalia msg settings-toggle"
+"Alt+Tab" = "spawn noctalia msg window-switcher hold"
+"Alt+Shift+Tab" = "spawn noctalia msg window-switcher hold reverse"
+"Print" = { action = "spawn noctalia msg screenshot-region", repeat = false }
+"Mod+Shift+A" = "spawn noctalia msg screenshot-annotate"
+"Mod+Ctrl+A" = "spawn noctalia msg annotate"
 
 # Media, volume and brightness keys from any input device, routed through the
 # Noctalia shell so its OSDs show. Safe while the session is locked.
@@ -362,15 +370,6 @@ natural_scroll = true
 "Mod+Alt+Space" = "scratchpad-toggle"
 "Mod+Ctrl+Space" = { action = "window-restore-from-scratchpad", repeat = false }
 "Mod+Tab" = "scratchpad-focus-next"
-
-"Mod+Space" = "spawn noctalia msg panel-toggle launcher"
-"Mod+S" = "spawn noctalia msg panel-toggle control-center"
-"Mod+Alt+Comma" = "spawn noctalia msg settings-toggle"
-"Alt+Tab" = "spawn noctalia msg window-switcher hold"
-"Alt+Shift+Tab" = "spawn noctalia msg window-switcher hold reverse"
-"Print" = { action = "spawn noctalia msg screenshot-region", repeat = false }
-"Mod+Shift+A" = "spawn noctalia msg screenshot-annotate"
-"Mod+Ctrl+A" = "spawn noctalia msg annotate"
 
 # ==============================================================================
 # Layout
