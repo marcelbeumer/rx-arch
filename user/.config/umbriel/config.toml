@@ -80,6 +80,8 @@ autostart = ["noctalia"]
 [output.eDP-1]
 scale = 1.75
 focus_at_startup = true
+# Not "fullscreen": Intel eDP panels may reject switching VRR at runtime.
+vrr = "always"
 
 # External 4K monitor. It is the same physical display on two ports (DP-1
 # direct, DP-2 dock), so both sections carry identical settings; only one is
