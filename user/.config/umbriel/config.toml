@@ -261,8 +261,7 @@ natural_scroll = true
 "Mod+Space" = "spawn noctalia msg panel-toggle launcher"
 "Mod+S" = "spawn noctalia msg panel-toggle control-center"
 "Mod+Alt+Comma" = "spawn noctalia msg settings-toggle"
-"Alt+Tab" = "spawn noctalia msg window-switcher hold"
-"Alt+Shift+Tab" = "spawn noctalia msg window-switcher hold reverse"
+"Mod+Tab" = { action = "window-focus-last", repeat = false }
 "Print" = { action = "spawn noctalia msg screenshot-region", repeat = false }
 "Mod+Shift+A" = "spawn noctalia msg screenshot-annotate"
 "Mod+Ctrl+A" = "spawn noctalia msg annotate"
@@ -282,17 +281,17 @@ natural_scroll = true
 
 # Focus and movement
 "Mod+Left" = "window-focus-left"
-"Mod+Down" = "window-focus-down"
-"Mod+Up" = "window-focus-up"
+"Mod+Down" = "window-focus-or-workspace-down"
+"Mod+Up" = "window-focus-or-workspace-up"
 "Mod+Right" = "window-focus-right"
 "Mod+H" = "window-focus-left"
-"Mod+J" = "window-focus-down"
-"Mod+K" = "window-focus-up"
+"Mod+J" = "window-focus-or-workspace-down"
+"Mod+K" = "window-focus-or-workspace-up"
 "Mod+L" = "window-focus-right"
 "Mod+F1" = "window-focus-next"
 "Mod+Shift+Left" = "column-move-left"
-"Mod+Shift+Down" = "window-move-down"
-"Mod+Shift+Up" = "window-move-up"
+"Mod+Shift+Down" = "window-move-or-workspace-down"
+"Mod+Shift+Up" = "window-move-or-workspace-up"
 "Mod+Shift+Right" = "column-move-right"
 
 # Window state and layout
@@ -369,7 +368,7 @@ natural_scroll = true
 "Mod+Shift+Space" = { action = "window-move-to-scratchpad", repeat = false }
 "Mod+Alt+Space" = "scratchpad-toggle"
 "Mod+Ctrl+Space" = { action = "window-restore-from-scratchpad", repeat = false }
-"Mod+Tab" = "scratchpad-focus-next"
+"Mod+Shift+Tab" = "scratchpad-focus-next"
 
 # ==============================================================================
 # Layout
