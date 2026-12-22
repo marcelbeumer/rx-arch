@@ -141,6 +141,9 @@ directory = "/home/robotx/Pictures/Wallpapers"
 [widget.bluetooth]
 enabled = false
 
+[widget.brightness]
+enabled = false
+
 [widget.fan]
 type = "rx/fan:fan"
 
