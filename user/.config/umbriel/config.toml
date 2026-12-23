@@ -331,6 +331,8 @@ natural_scroll = true
 "Mod+Ctrl+Period" = "window-consume-from-right"
 # Needs layout.mode = "dwindle".
 # "Mod+Alt+T" = "layout-toggle-split"
+"Mod+0" = { action = "column-center", repeat = false }
+"Mod+Shift+0" = { action = "window-center", repeat = false }
 "Mod+W" = { action = "column-toggle-tabbed", repeat = false }
 "Mod+Alt+Right" = "column-focus-tab-next"
 "Mod+Alt+Left" = "column-focus-tab-previous"
