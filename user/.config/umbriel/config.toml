@@ -267,6 +267,7 @@ natural_scroll = true
 "Mod+B" = "spawn firefox"
 "Mod+E" = "spawn luciole"
 "Mod+Q" = { action = "window-close", repeat = false }
+"Mod+Ctrl+Q" = { action = "spawn noctalia msg session lock", repeat = false }
 "Mod+Escape" = "session-quit"
 "Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
 "Mod+D" = { action = "spawn voxtype record start", release = "spawn voxtype record stop", repeat = false }
@@ -275,6 +276,8 @@ natural_scroll = true
 "Mod+S" = "spawn noctalia msg panel-toggle control-center"
 "Mod+Alt+Comma" = "spawn noctalia msg settings-toggle"
 "Mod+Tab" = { action = "window-focus-last", repeat = false }
+"Mod+Ctrl+Tab" = { action = "spawn noctalia msg window-switcher hold", repeat = false }
+"Mod+Ctrl+Shift+Tab" = { action = "spawn noctalia msg window-switcher hold reverse", repeat = false }
 "Print" = { action = "spawn noctalia msg screenshot-region", repeat = false }
 "Mod+Shift+A" = "spawn noctalia msg screenshot-annotate"
 "Mod+Ctrl+A" = "spawn noctalia msg annotate"
@@ -462,7 +465,7 @@ blur_optimized = true
 # Firefox opens a bit wider than the default column width.
 [[window_rule]]
 match.app_id = "^firefox$"
-default_scrolling_extent = 0.667
+default_scrolling_extent = 0.8
 
 [[window_rule]]
 match.app_id = "^dev.noctalia.Noctalia$"
