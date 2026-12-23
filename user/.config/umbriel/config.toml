@@ -271,6 +271,7 @@ natural_scroll = true
 "Mod+Escape" = "session-quit"
 "Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
 "Mod+D" = { action = "spawn voxtype record start", release = "spawn voxtype record stop", repeat = false }
+"Mod+Shift+D" = { action = "spawn voxtype record toggle", repeat = false }
 
 "Mod+Space" = "spawn noctalia msg panel-toggle launcher"
 "Mod+S" = "spawn noctalia msg panel-toggle control-center"
