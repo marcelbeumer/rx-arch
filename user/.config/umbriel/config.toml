@@ -93,6 +93,10 @@ focus_at_startup = true
 # Not "fullscreen": Intel eDP panels may reject switching VRR at runtime.
 vrr = "always"
 
+# The laptop panel is 3:2, so new columns open wider than the global default.
+[output.eDP-1.layout.scrolling]
+default_extent_fraction = 0.6
+
 # External 4K monitor. It is the same physical display on two ports (DP-1
 # direct, DP-2 dock), so both sections carry identical settings; only one is
 # ever active. 3840x2160 at scale 1.5 is 2560x1440 logical, so placing it at
@@ -270,6 +274,7 @@ natural_scroll = true
 "Mod+Ctrl+Q" = { action = "spawn noctalia msg session lock", repeat = false }
 "Mod+Escape" = "session-quit"
 "Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
+"Mod+Shift+slash" = { action = "cheatsheet-toggle", repeat = false }
 "Mod+D" = { action = "spawn voxtype record start", release = "spawn voxtype record stop", repeat = false }
 "Mod+Shift+D" = { action = "spawn voxtype record toggle", repeat = false }
 

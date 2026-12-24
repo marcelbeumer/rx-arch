@@ -32,7 +32,7 @@ widget_order = []
 
 [dock]
 enabled = true
-pinned = [ "Alacritty", "firefox", "proton-mail", "signal" ]
+pinned = [ "Alacritty", "dev.noctalia.luciole", "firefox", "proton-mail", "signal" ]
 reserve_space = false
 show_dots = true
 smart_auto_hide = true
@@ -127,16 +127,16 @@ directory = "/home/robotx/Pictures/Wallpapers"
     interval_seconds = 60
 
     [wallpaper.default]
-    path = "/home/robotx/Pictures/Wallpapers/1339629.png"
+    path = "/home/robotx/Pictures/Wallpapers/1351629.png"
 
     [wallpaper.last]
-    path = "/home/robotx/Pictures/Wallpapers/1339629.png"
+    path = "/home/robotx/Pictures/Wallpapers/1351629.png"
 
     [wallpaper.monitors.DP-1]
     path = "/home/robotx/Pictures/Wallpapers/1339629.png"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/robotx/Pictures/Wallpapers/1339629.png"
+    path = "/home/robotx/Pictures/Wallpapers/1351629.png"
 
 [widget.bluetooth]
 enabled = false
