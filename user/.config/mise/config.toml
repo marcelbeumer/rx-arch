@@ -2,5 +2,5 @@
 npm = "latest"
 go = "latest"
 rust = "latest"
-claude = "latest"
+claude = { version = "latest", minimum_release_age = "1h" }
 node = "latest"
